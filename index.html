@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Debit de gaz prin duză calibrată — sonde de gaz, Bazinul Transilvaniei. Funcționează offline.">
-<meta name="theme-color" content="#F7F6F3">
+<meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#201A16" media="(prefers-color-scheme: dark)">
 <title>Debit Duză · Calculator gaz</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
@@ -149,6 +150,15 @@ h1,.sect-title h2{text-transform:none;letter-spacing:-.025em}
 .seg button.on{background:#252322;color:#fff}
 .field input{padding:8px 12px;background:#F7F6F3;border:1px solid #E7DED7;border-radius:14px}
 @media(max-width:540px){header.tb{padding:18px}.stamp{position:static;display:inline-block;transform:none;margin-top:10px}}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--paper:#201A16;--panel:#322922;--ink:#F8F3EF;--muted:#D1C4BB;--rule:#644E41;--rule-soft:#533F34;--stamp:#FFB697;--flame:#FFC2AC;--flame-soft:#543229;--ok:#8CD5AA;--warn:#FFC578;--danger:#FFAA9B}
+  body{background:radial-gradient(ellipse at top right,#472C23 0,transparent 48%),var(--paper)}
+  .hero{background:linear-gradient(130deg,#633629,#452C24);border-color:#784F41}
+  .hero .cap,.hero .alt{color:#F1D4C7}
+  .field input,.seg{background:#271E19;border-color:var(--rule)}
+  .seg button.on,.chips button.on{background:#FFB697;color:#321B14}
+  #err{background:#512A24}
+}
 </style>
 </head>
 <body>
