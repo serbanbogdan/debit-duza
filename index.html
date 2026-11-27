@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Debit de gaz prin duză calibrată — sonde de gaz, Bazinul Transilvaniei. Funcționează offline.">
-<meta name="theme-color" content="#1D2733">
+<meta name="theme-color" content="#F7F6F3">
 <title>Debit Duză · Calculator gaz</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -136,6 +136,19 @@ tbody td.reg{color:var(--muted);font-size:.72rem}
 footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule);
   color:var(--muted);font-size:.72rem;line-height:1.6}
 footer b{color:var(--ink)}
+:root{--paper:#F7F6F3;--ink:#1C1C1C;--muted:#59534E;--stamp:#B53314;--flame:#8D280F;--f-display:var(--f-body)}
+body{background:radial-gradient(ellipse at top right,#FFE8D9 0,transparent 48%),var(--paper)}
+header.tb,.card,.hero,.jt,#err{border-radius:24px;border:1px solid var(--rule-soft)}
+header.tb{padding:24px;box-shadow:0 8px 28px #3721140B}
+h1,.sect-title h2{text-transform:none;letter-spacing:-.025em}
+.hero{background:linear-gradient(130deg,#FFA287,#FFD19D);border-color:#FFF6EF}
+.hero .cap,.hero .alt{color:#49291F}
+.cell{border-radius:16px}
+.seg{border-radius:999px;padding:3px;gap:2px;background:#F1ECE8;border:0}
+.seg button{border-radius:999px;min-height:36px}
+.seg button.on{background:#252322;color:#fff}
+.field input{padding:8px 12px;background:#F7F6F3;border:1px solid #E7DED7;border-radius:14px}
+@media(max-width:540px){header.tb{padding:18px}.stamp{position:static;display:inline-block;transform:none;margin-top:10px}}
 </style>
 </head>
 <body>

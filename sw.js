@@ -1,17 +1,13 @@
-{
-  "name": "Calculator Debit Gaz prin Duză",
-  "short_name": "Debit Duză",
-  "description": "Debit de gaz prin duză calibrată — sonde de gaz, Bazinul Transilvaniei. Funcționează offline.",
-  "lang": "ro",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#F5F4EE",
-  "theme_color": "#1D2733",
-  "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
-}
+const CACHE = 'debit-duza-corai-v1';
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'])).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('debit-duza-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
+  event.respondWith(fetch(event.request).catch(() => caches.match(event.request).then(response =>
+    response || (event.request.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
+});
